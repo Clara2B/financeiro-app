@@ -42,7 +42,7 @@ const DEFAULT_INCOME_CATS = [
 
 const COLOR_PALETTE = [
   '#ff6b6b', '#fa5252', '#e64980', '#9775fa', '#845ef7', '#4dabf7',
-  '#22b8cf', '#20c997', '#37b24d', '#f59f00', '#868e96', '#6c63ff',
+  '#22b8cf', '#20c997', '#37b24d', '#f59f00', '#868e96', '#2563eb',
 ];
 
 const ICON_OPTIONS = [
@@ -150,16 +150,16 @@ function urlBase64ToUint8Array(base64String) {
    ════════════════════════════════════════════════════════════════════ */
 
 const COLORS = {
-  bg: '#f4f5f9',
+  bg: '#f0f4ff',
   card: '#ffffff',
-  primary: '#6c63ff',
-  primaryDark: '#564fd1',
-  text: '#212529',
-  textMuted: '#868e96',
-  border: '#e9ecef',
-  green: '#2b8a3e',
-  red: '#c92a2a',
-  purple: '#7048e8',
+  primary: '#2563eb',
+  primaryDark: '#1d4ed8',
+  text: '#1e293b',
+  textMuted: '#64748b',
+  border: '#e2e8f0',
+  green: '#16a34a',
+  red: '#dc2626',
+  purple: '#7c3aed',
 };
 
 const S = {
@@ -248,6 +248,28 @@ function ColorPicker({ value, onChange }) {
   );
 }
 
+function PasswordInput({ value, onChange, ...props }) {
+  const [show, setShow] = useState(false);
+  return (
+    <div style={{ position: 'relative' }}>
+      <input
+        {...props}
+        type={show ? 'text' : 'password'}
+        value={value}
+        onChange={onChange}
+        style={{ ...S.input, paddingRight: 40 }}
+      />
+      <span
+        onClick={() => setShow((s) => !s)}
+        style={{
+          position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)',
+          cursor: 'pointer', fontSize: 17, userSelect: 'none', color: COLORS.textMuted,
+        }}
+      >{show ? '🙈' : '👁️'}</span>
+    </div>
+  );
+}
+
 function IconPicker({ value, onChange }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', gap: 6 }}>
@@ -267,7 +289,7 @@ function IconPicker({ value, onChange }) {
    ════════════════════════════════════════════════════════════════════ */
 
 const authStyles = {
-  wrap: { minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: `linear-gradient(135deg, ${COLORS.primary}, #2b2873)` },
+  wrap: { minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: `linear-gradient(135deg, ${COLORS.primary}, #1e3a8a)` },
   box: { background: '#fff', borderRadius: 16, padding: 36, width: '100%', maxWidth: 380, boxShadow: '0 20px 60px rgba(0,0,0,.3)' },
   title: { textAlign: 'center', marginBottom: 4, fontSize: 24 },
   subtitle: { textAlign: 'center', color: COLORS.textMuted, marginBottom: 24, fontSize: 13.5 },
@@ -347,7 +369,7 @@ function LoginScreen({ onLoggedIn }) {
               <input style={S.input} value={empresaNome} onChange={(e) => setEmpresaNome(e.target.value)} required />
             </Field>
             <Field label="Senha">
-              <input style={S.input} type="password" value={empresaSenha} onChange={(e) => setEmpresaSenha(e.target.value)} required />
+              <PasswordInput value={empresaSenha} onChange={(e) => setEmpresaSenha(e.target.value)} required />
             </Field>
             <button style={{ ...S.btn, width: '100%' }} disabled={loading}>{loading ? 'Entrando...' : 'Continuar'}</button>
             <span style={authStyles.link} onClick={() => { setStep('registro'); setError(''); }}>Cadastrar nova empresa</span>
@@ -360,7 +382,7 @@ function LoginScreen({ onLoggedIn }) {
               <input style={S.input} type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
             </Field>
             <Field label="Senha">
-              <input style={S.input} type="password" value={senha} onChange={(e) => setSenha(e.target.value)} required />
+              <PasswordInput value={senha} onChange={(e) => setSenha(e.target.value)} required />
             </Field>
             <button style={{ ...S.btn, width: '100%' }} disabled={loading}>{loading ? 'Entrando...' : 'Entrar'}</button>
             <span style={authStyles.link} onClick={() => { setStep('empresa'); setError(''); }}>← Trocar empresa</span>
@@ -379,7 +401,7 @@ function LoginScreen({ onLoggedIn }) {
               <input style={S.input} type="email" value={regEmail} onChange={(e) => setRegEmail(e.target.value)} required />
             </Field>
             <Field label="Senha">
-              <input style={S.input} type="password" value={regSenha} onChange={(e) => setRegSenha(e.target.value)} required minLength={6} />
+              <PasswordInput value={regSenha} onChange={(e) => setRegSenha(e.target.value)} required minLength={6} />
             </Field>
             <button style={{ ...S.btn, width: '100%' }} disabled={loading}>{loading ? 'Cadastrando...' : 'Cadastrar empresa'}</button>
             <span style={authStyles.link} onClick={() => { setStep('empresa'); setError(''); }}>← Já tenho empresa</span>
