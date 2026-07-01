@@ -1,0 +1,11 @@
+{
+  "name": "Gestão Financeira",
+  "short_name": "Financeiro",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1b1d2a",
+  "theme_color": "#6c63ff",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "64x64", "type": "image/x-icon" }
+  ]
+}
